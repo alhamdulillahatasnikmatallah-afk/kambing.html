@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kandang Kambing Bang Faiz - Ternak Berkualitas Premium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #FDFCFA;
+      --bg-secondary: #F5F0EB;
+      --bg-dark: #1A1A1A;
+      --fg-primary: #1F1F1F;
+      --fg-secondary: #4A4A4A;
+      --fg-muted: #7A7A7A;
+      --accent-gold: #C9A962;
+      --accent-gold-dark: #A68B4B;
+      --accent-green: #3D6B4F;
+      --accent-green-light: #5A8F6B;
+      --accent-terracotta: #C67B5C;
+      --border-light: #E8E4DF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--fg-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    /* ========== PREMIUM ANIMATIONS ========== */
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(201, 169, 98, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(201, 169, 98, 0.6); }
+    }
+
+    @keyframes grainAnimation {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-5%, -10%); }
+      20% { transform: translate(-15%, 5%); }
+      30% { transform: translate(7%, -25%); }
+      40% { transform: translate(-5%, 25%); }
+      50% { transform: translate(-15%, 10%); }
+      60% { transform: translate(15%, 0%); }
+      70% { transform: translate(0%, 15%); }
+      80% { transform: translate(3%, 35%); }
+      90% { transform: translate(-10%, 10%); }
+    }
+
+    /* ========== SCROLL REVEAL ========== */
+    
+    .reveal {
+      opacity: 0;
+    }
+    
+    .reveal.active {
+      animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    .reveal-left.active {
+      animation: fadeInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    .reveal-right.active {
+      animation: fadeInRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    .reveal-scale.active {
+      animation: scaleIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+
+    /* ========== NAVIGATION ========== */
+    
+    .nav-container {
+      background: rgba(253, 252, 250, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(232, 228, 223, 0.5);
+      transition: all 0.4s ease;
+    }
+
+    .nav-container.scrolled {
+      background: rgba(253, 252, 250, 0.95);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-link {
+      position: relative;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gold);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover {
+      color: var(--fg-primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* ========== HERO SECTION ========== */
+    
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      overflow: hidden;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.4;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(61, 107, 79, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(201, 169, 98, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(198, 123, 92, 0.05) 0%, transparent 70%);
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      animation: grainAnimation 8s steps(10) infinite;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(201, 169, 98, 0.1);
+      border: 1px solid rgba(201, 169, 98, 0.3);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--accent-gold-dark);
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      color: var(--fg-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span {
+      color: var(--accent-green);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--fg-muted);
+      max-width: 540px;
+      font-weight: 400;
+    }
+
+    /* ========== BUTTONS ========== */
+    
+    .btn-whatsapp {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 36px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(37, 211, 102, 0.45);
+    }
+
+    .btn-whatsapp:active {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: transparent;
+      color: var(--accent-gold-dark);
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 14px;
+      border: 2px solid var(--accent-gold);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--accent-gold);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ========== FLOATING ELEMENTS ========== */
+    
+    .floating-card {
+      position: absolute;
+      background: white;
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border-light);
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .floating-card-1 {
+      top: 20%;
+      right: 5%;
+      animation-delay: 0s;
+    }
+
+    .floating-card-2 {
+      bottom: 25%;
+      left: 3%;
+      animation-delay: -2s;
+    }
+
+    /* ========== PRODUCT CARDS ========== */
+    
+    .product-card {
+      position: relative;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+      border-color: var(--accent-gold);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.08);
+    }
+
+    .product-card:hover .product-overlay {
+      opacity: 1;
+    }
+
+    .product-image {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(31, 31, 31, 0.8) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-green);
+      letter-spacing: 0.3px;
+    }
+
+    .price-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+    }
+
+    /* ========== FEATURE SECTION ========== */
+    
+    .feature-card {
+      position: relative;
+      padding: 40px 32px;
+      background: white;
+      border-radius: 24px;
+      border: 1px solid var(--border-light);
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+    
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-gold) 0%, var(--accent-green) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .feature-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      transition: transform 0.4s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    /* ========== GALLERY ========== */
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(31, 31, 31, 0.6) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-item:hover img,
+    .gallery-item:hover .gallery-placeholder {
+      transform: scale(1.1);
+    }
+
+    .gallery-placeholder {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ========== TESTIMONIAL ========== */
+    
+    .testimonial-card {
+      position: relative;
+      padding: 40px;
+      background: white;
+      border-radius: 24px;
+      border: 1px solid var(--border-light);
+      transition: all 0.4s ease;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px;
+      line-height: 1;
+      color: var(--accent-gold);
+      opacity: 0.15;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ========== CTA SECTION ========== */
+    
+    .cta-section {
+      position: relative;
+      background: linear-gradient(135deg, var(--accent-green) 0%, #2A4D3A 100%);
+      overflow: hidden;
+    }
+
+    .cta-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.1;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(201, 169, 98, 0.2) 0%, transparent 50%);
+    }
+
+    .cta-cta {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    /* ========== COUNTER ========== */
+    
+    .counter-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      line-height: 1;
+    }
+
+    /* ========== MOBILE MENU ========== */
+    
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 320px;
+      height: 100vh;
+      background: var(--bg-primary);
+      z-index: 1000;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+      z-index: 999;
+    }
+
+    .menu-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ========== SCROLL PROGRESS ========== */
+    
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-gold) 0%, var(--accent-green) 100%);
+      z-index: 9999;
+      transform-origin: left;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .floating-card {
+        display: none;
+      }
+
+      .counter-number {
+        font-size: 40px;
+      }
+
+      .testimonial-card {
+        padding: 28px;
+      }
+    }
+
+    /* ========== REDUCED MOTION ========== */
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ========== IMAGE PLACEHOLDER ========== */
+    
+    .img-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #E8E4DF 0%, #D4CFC8 100%);
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <nav class="nav-container fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-light) 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3C8 3 5 6 5 9C5 12 7 14 7 14L5 21H19L17 14C17 14 19 12 19 9C19 6 16 3 12 3Z" fill="white" opacity="0.9"/>
+              <circle cx="9" cy="9" r="1.5" fill="var(--accent-green)"/>
+              <circle cx="15" cy="9" r="1.5" fill="var(--accent-green)"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-lg font-bold tracking-tight" style="color: var(--fg-primary);">Bang Faiz</span>
+            <span class="block text-xs font-medium" style="color: var(--fg-muted);">Kambing Premium</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center gap-10">
+          <a href="#tentang" class="nav-link">Tentang Kami</a>
+          <a href="#produk" class="nav-link">Koleksi Kambing</a>
+          <a href="#galeri" class="nav-link">Galeri</a>
+          <a href="#testimoni" class="nav-link">Testimoni</a>
+          <a href="https://wa.me/6289541994857" target="_blank" class="btn-whatsapp py-3 px-6 text-sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Hubungi Kami
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="lg:hidden w-12 h-12 rounded-xl flex items-center justify-center border" style="border-color: var(--border-light);" aria-label="Buka menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="8" x2="20" y2="8"/>
+            <line x1="4" y1="16" x2="20" y2="16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-10">
+        <span class="text-xl font-bold">Menu</span>
+        <button id="closeMenuBtn" class="w-10 h-10 rounded-full flex items-center justify-center" style="background: var(--bg-secondary);" aria-label="Tutup menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="6" y1="18" x2="18" y2="6"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-2">
+        <a href="#tentang" class="mobile-nav-link py-4 px-4 rounded-xl font-medium transition-colors hover:bg-gray-100">Tentang Kami</a>
+        <a href="#produk" class="mobile-nav-link py-4 px-4 rounded-xl font-medium transition-colors hover:bg-gray-100">Koleksi Kambing</a>
+        <a href="#galeri" class="mobile-nav-link py-4 px-4 rounded-xl font-medium transition-colors hover:bg-gray-100">Galeri</a>
+        <a href="#testimoni" class="mobile-nav-link py-4 px-4 rounded-xl font-medium transition-colors hover:bg-gray-100">Testimoni</a>
+      </nav>
+      <div class="mt-8">
+        <a href="https://wa.me/6289541994857" target="_blank" class="btn-whatsapp w-full">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Chat WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section pt-20">
+    <div class="hero-pattern"></div>
+    <div class="hero-grain"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-16 items-center min-h-[80vh]">
+        <!-- Left Content -->
+        <div class="relative z-10">
+          <div class="reveal active delay-100">
+            <span class="hero-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              Ternak Premium Sejak 2015
+            </span>
+          </div>
+          
+          <h1 class="hero-title mt-8 reveal active delay-200">
+            Kandang Kambing<br>
+            <span>Bang Faiz</span>
+          </h1>
+          
+          <p class="hero-subtitle mt-6 reveal active delay-300">
+            Menyediakan kambing berkualitas tinggi untuk qurban, aqiqah, dan hewan ternak. Dipelihara dengan standar profesional, pakan terbaik, dan lingkungan sehat.
+          </p>
+          
+          <div class="flex flex-wrap gap-4 mt-10 reveal active delay-400">
+            <a href="https://wa.me/6289541994857?text=Assalamualaikum%20Bang%20Faiz%2C%20saya%20tertarik%20dengan%20kambing%20Anda" target="_blank" class="btn-whatsapp">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Konsultasi Gratis
+            </a>
+            <a href="#produk" class="btn-outline-gold">
+              Lihat Koleksi
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="flex flex-wrap items-center gap-6 mt-12 reveal active delay-500">
+            <div class="flex items-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span class="text-sm font-medium" style="color: var(--fg-secondary);">Berkualitas</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span class="text-sm font-medium" style="color: var(--fg-secondary);">Terpercaya</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span class="text-sm font-medium" style="color: var(--fg-secondary);">Harga Kompetitif</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Content - Hero Image -->
+        <div class="relative reveal-right active delay-300">
+          <!-- Main Image Container -->
+          <div class="relative">
+            <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+              <div class="w-full h-full img-placeholder relative">
+                <!-- Decorative SVG Background -->
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:#5A8F6B;stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:#3D6B4F;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" style="stop-color:#C9A962" />
+                      <stop offset="100%" style="stop-color:#A68B4B" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="400" height="500" fill="url(#bgGrad)"/>
+                  <!-- Decorative circles -->
+                  <circle cx="350" cy="50" r="80" fill="rgba(255,255,255,0.05)"/>
+                  <circle cx="50" cy="450" r="100" fill="rgba(255,255,255,0.05)"/>
+                  <!-- Goat illustration -->
+                  <g transform="translate(100, 150)">
+                    <!-- Body -->
+                    <ellipse cx="100" cy="120" rx="80" ry="60" fill="#F5F0EB"/>
+                    <ellipse cx="100" cy="120" rx="70" ry="50" fill="#FDFCFA"/>
+                    <!-- Head -->
+                    <ellipse cx="30" cy="80" rx="45" ry="40" fill="#F5F0EB"/>
+                    <ellipse cx="30" cy="80" rx="40" ry="35" fill="#FDFCFA"/>
+                    <!-- Ears -->
+                    <ellipse cx="-5" cy="50" rx="15" ry="8" fill="#E8E4DF" transform="rotate(-30 -5 50)"/>
+                    <ellipse cx="65" cy="50" rx="15" ry="8" fill="#E8E4DF" transform="rotate(30 65 50)"/>
+                    <!-- Horns -->
+                    <path d="M0 45 Q-20 10 15 20" stroke="url(#goldGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <path d="M60 45 Q80 10 45 20" stroke="url(#goldGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <!-- Eyes -->
+                    <circle cx="15" cy="75" r="6" fill="#1F1F1F"/>
+                    <circle cx="45" cy="75" r="6" fill="#1F1F1F"/>
+                    <circle cx="17" cy="73" r="2" fill="white"/>
+                    <circle cx="47" cy="73" r="2" fill="white"/>
+                    <!-- Nose -->
+                    <ellipse cx="30" cy="100" rx="12" ry="8" fill="#E8E4DF"/>
+                    <circle cx="26" cy="100" r="2" fill="#1F1F1F"/>
+                    <circle cx="34" cy="100" r="2" fill="#1F1F1F"/>
+                    <!-- Legs -->
+                    <rect x="60" y="170" width="18" height="50" rx="8" fill="#F5F0EB"/>
+                    <rect x="120" y="170" width="18" height="50" rx="8" fill="#F5F0EB"/>
+                    <!-- Beard -->
+                    <path d="M30 115 Q30 140 20 150" stroke="#E8E4DF" stroke-width="3" fill="none"/>
+                    <path d="M30 115 Q35 140 40 150" stroke="#E8E4DF" stroke-width="3" fill="none"/>
+                    <!-- Tail -->
+                    <path d="M180 110 Q200 100 195 120" fill="#E8E4DF"/>
+                  </g>
+                  <!-- Text overlay -->
+                  <text x="200" y="430" text-anchor="middle" fill="white" font-family="Cormorant Garamond" font-size="32" font-weight="600" opacity="0.9">Premium Quality</text>
+                  <text x="200" y="465" text-anchor="middle" fill="white" font-family="Plus Jakarta Sans" font-size="14" opacity="0.7">Kambing Sehat & Berkualitas</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Floating Cards -->
+            <div class="floating-card floating-card-1 hidden lg:block">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: rgba(201, 169, 98, 0.15);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-2xl font-bold" style="font-family: 'Cormorant Garamond', serif; color: var(--fg-primary);">200+</p>
+                  <p class="text-sm" style="color: var(--fg-muted);">Pelanggan Puas</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-card floating-card-2 hidden lg:block">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: rgba(61, 107, 79, 0.15);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-2xl font-bold" style="font-family: 'Cormorant Garamond', serif; color: var(--fg-primary);">9 Tahun</p>
+                  <p class="text-sm" style="color: var(--fg-muted);">Pengalaman</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style="animation: floatSlow 3s ease-in-out infinite;">
+      <span class="text-xs font-medium" style="color: var(--fg-muted);">Scroll</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fg-muted)" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 border-y" style="background: var(--bg-secondary); border-color: var(--border-light);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <div class="text-center reveal">
+          <p class="counter-number" data-target="9">0</p>
+          <p class="text-sm font-medium mt-2" style="color: var(--fg-muted);">Tahun Pengalaman</p>
+        </div>
+        <div class="text-center reveal delay-100">
+          <p class="counter-number" data-target="150">0</p>
+          <p class="text-sm font-medium mt-2" style="color: var(--fg-muted);">Kambing Terjual</p>
+        </div>
+        <div class="text-center reveal delay-200">
+          <p class="counter-number" data-target="50">0</p>
+          <p class="text-sm font-medium mt-2" style="color: var(--fg-muted);">Stok Tersedia</p>
+        </div>
+        <div class="text-center reveal delay-300">
+          <p class="counter-number" data-target="200">0</p>
+          <p class="text-sm font-medium mt-2" style="color: var(--fg-muted);">Pelanggan Puas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Section -->
+  <section id="tentang" class="py-24" style="background: var(--bg-primary);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left - Image Grid -->
+        <div class="reveal-left">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg">
+              <div class="w-full h-full img-placeholder">
+                <svg viewBox="0 0 300 400" class="w-full h-full">
+                  <rect width="300" height="400" fill="#5A8F6B"/>
+                  <g transform="translate(50, 100)">
+                    <ellipse cx="100" cy="80" rx="70" ry="50" fill="#F5F0EB"/>
+                    <ellipse cx="40" cy="50" rx="35" ry="30" fill="#F5F0EB"/>
+                    <circle cx="30" cy="45" r="4" fill="#1F1F1F"/>
+                    <circle cx="50" cy="45" r="4" fill="#1F1F1F"/>
+                    <path d="M20 25 Q5 -5 30 10" stroke="#C9A962" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path d="M60 25 Q75 -5 50 10" stroke="#C9A962" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <text x="150" y="320" text-anchor="middle" fill="white" font-size="16" opacity="0.8">Pakan Berkualitas</text>
+                </svg>
+              </div>
+            </div>
+            <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg mt-12">
+              <div class="w-full h-full img-placeholder" style="background: linear-gradient(135deg, #C9A962 0%, #A68B4B 100%);">
+                <svg viewBox="0 0 300 400" class="w-full h-full">
+                  <rect width="300" height="400" fill="url(#goldBg)"/>
+                  <defs>
+                    <linearGradient id="goldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:#C9A962" />
+                      <stop offset="100%" style="stop-color:#A68B4B" />
+                    </linearGradient>
+                  </defs>
+                  <g transform="translate(75, 120)">
+                    <ellipse cx="75" cy="60" rx="50" ry="40" fill="white" opacity="0.9"/>
+                    <ellipse cx="35" cy="35" rx="28" ry="25" fill="white" opacity="0.9"/>
+                    <circle cx="28" cy="32" r="3" fill="#1F1F1F"/>
+                    <circle cx="42" cy="32" r="3" fill="#1F1F1F"/>
+                  </g>
+                  <text x="150" y="320" text-anchor="middle" fill="white" font-size="16">Kambing Sehat</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right - Content -->
+        <div>
+          <span class="reveal inline-block text-sm font-bold tracking-wider uppercase mb-4" style="color: var(--accent-gold);">Tentang Kami</span>
+          <h2 class="reveal delay-100 text-4xl lg:text-5xl font-bold mb-6" style="color: var(--fg-primary);">
+            Dedikasi untuk Kualitas Ternak Terbaik
+          </h2>
+          <p class="reveal delay-200 text-lg mb-6" style="color: var(--fg-secondary);">
+            Kandang Kambing Bang Faiz berdiri sejak tahun 2015 dengan komitmen menghasilkan ternak kambing berkualitas premium. Kami memelihara kambing dengan standar tinggi, pakan alami berkualitas, dan perhatian kesehatan rutin.
+          </p>
+          <p class="reveal delay-300 text-lg mb-8" style="color: var(--fg-secondary);">
+            Setiap kambing kami dirawat dengan penuh dedikasi untuk memastikan kesehatan optimal, fisik kuat, dan kualitas daging terbaik. Kami menyediakan berbagai jenis kambing untuk keperluan qurban, aqiqah, dan hewan ternak.
+          </p>
+          
+          <div class="reveal delay-400 grid grid-cols-2 gap-6">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(61, 107, 79, 0.1);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold">Kualitas Terjamin</p>
+                <p class="text-sm" style="color: var(--fg-muted);">Kambing sehat & bebas penyakit</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(61, 107, 79, 0.1);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold">Layanan Cepat</p>
+                <p class="text-sm" style="color: var(--fg-muted);">Respon WhatsApp 1x24 jam</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keunggulan Section -->
+  <section class="py-24" style="background: var(--bg-secondary);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="reveal inline-block text-sm font-bold tracking-wider uppercase mb-4" style="color: var(--accent-gold);">Keunggulan Kami</span>
+        <h2 class="reveal delay-100 text-4xl lg:text-5xl font-bold" style="color: var(--fg-primary);">
+          Mengapa Memilih Kami?
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: linear-gradient(135deg, rgba(61, 107, 79, 0.1) 0%, rgba(90, 143, 107, 0.1) 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Kesehatan Terjamin</h3>
+          <p style="color: var(--fg-muted);">Setiap kambing divaksinasi dan diperiksa kesehatannya secara rutin oleh dokter hewan profesional.</p>
+        </div>
+
+        <div class="feature-card reveal delay-100">
+          <div class="feature-icon" style="background: linear-gradient(135deg, rgba(201, 169, 98, 0.1) 0%, rgba(166, 139, 75, 0.1) 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Pakan Premium</h3>
+          <p style="color: var(--fg-muted);">Kambing diberi pakan berkualitas tinggi, campuran rumput segar dan konsentrat bernutrisi.</p>
+        </div>
+
+        <div class="feature-card reveal delay-200">
+          <div class="feature-icon" style="background: linear-gradient(135deg, rgba(198, 123, 92, 0.1) 0%, rgba(180, 100, 70, 0.1) 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-terracotta)" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Pelayanan Profesional</h3>
+          <p style="color: var(--fg-muted);">Tim kami siap membantu Anda memilih kambing terbaik sesuai kebutuhan dan budget.</p>
+        </div>
+
+        <div class="feature-card reveal delay-300">
+          <div class="feature-icon" style="background: linear-gradient(135deg, rgba(61, 107, 79, 0.1) 0%, rgba(90, 143, 107, 0.1) 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Harga Transparan</h3>
+          <p style="color: var(--fg-muted);">Harga jelas tanpa biaya tersembunyi. Anda mendapatkan nilai sesuai dengan yang dibayar.</p>
+        </div>
+
+        <div class="feature-card reveal delay-400">
+          <div class="feature-icon" style="background: linear-gradient(135deg, rgba(201, 169, 98, 0.1) 0%, rgba(166, 139, 75, 0.1) 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Pengalaman 9 Tahun</h3>
+          <p style="color: var(--fg-muted);">Dengan pengalaman bertahun-tahun, kami memahami cara menghasilkan kambing berkualitas.</p>
+        </div>
+
+        <div class="feature-card reveal delay-500">
+          <div class="feature-icon" style="background: linear-gradient(135deg, rgba(198, 123, 92, 0.1) 0%, rgba(180, 100, 70, 0.1) 100%);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-terracotta)" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Lokasi Strategis</h3>
+          <p style="color: var(--fg-muted);">Kandang mudah dijangkau dan kondisi lingkungan mendukung kesehatan ternak.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produk Section -->
+  <section id="produk" class="py-24" style="background: var(--bg-primary);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="reveal inline-block text-sm font-bold tracking-wider uppercase mb-4" style="color: var(--accent-gold);">Koleksi Kami</span>
+        <h2 class="reveal delay-100 text-4xl lg:text-5xl font-bold mb-4" style="color: var(--fg-primary);">
+          Pilihan Kambing Premium
+        </h2>
+        <p class="reveal delay-200" style="color: var(--fg-muted);">
+          Temukan kambing terbaik untuk keperluan qurban, aqiqah, atau ternak Anda
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="productGrid">
+        <!-- Products rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="galeri" class="py-24" style="background: var(--bg-secondary);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="reveal inline-block text-sm font-bold tracking-wider uppercase mb-4" style="color: var(--accent-gold);">Galeri</span>
+        <h2 class="reveal delay-100 text-4xl lg:text-5xl font-bold" style="color: var(--fg-primary);">
+          Dokumentasi Kandang
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="galleryGrid">
+        <!-- Gallery rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni Section -->
+  <section id="testimoni" class="py-24" style="background: var(--bg-primary);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="reveal inline-block text-sm font-bold tracking-wider uppercase mb-4" style="color: var(--accent-gold);">Testimoni</span>
+        <h2 class="reveal delay-100 text-4xl lg:text-5xl font-bold" style="color: var(--fg-primary);">
+          Apa Kata Pelanggan
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8" id="testimonialGrid">
+        <!-- Testimonials rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section py-24">
+    <div class="cta-pattern"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h2 class="reveal text-4xl lg:text-5xl font-bold text-white mb-6">
+        Siap Memesan Kambing Berkualitas?
+      </h2>
+      <p class="reveal delay-100 text-lg lg:text-xl text-white opacity-90 mb-10 max-w-2xl mx-auto">
+        Hubungi Bang Faiz sekarang untuk konsultasi gratis dan dapatkan kambing terbaik untuk keperluan Anda.
+      </p>
+      <div class="reveal delay-200">
+        <a href="https://wa.me/6289541994857?text=Assalamualaikum%20Bang%20Faiz%2C%20saya%20ingin%20memesan%20kambing" target="_blank" class="cta-cta inline-flex items-center gap-3 bg-white px-10 py-5 rounded-2xl font-bold text-lg transition-transform hover:scale-105" style="color: var(--accent-green);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#25D366">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Chat WhatsApp Sekarang
+        </a>
+      </div>
+      <p class="reveal delay-300 mt-8 text-white opacity-70 font-medium">
+        Atau hubungi langsung: <span class="font-bold">+62 895-4199-4857</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16" style="background: var(--bg-dark);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-12">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-light) 100%);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3C8 3 5 6 5 9C5 12 7 14 7 14L5 21H19L17 14C17 14 19 12 19 9C19 6 16 3 12 3Z" fill="white" opacity="0.9"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block text-lg font-bold text-white">Bang Faiz</span>
+              <span class="block text-xs text-gray-400">Kambing Premium</span>
+            </div>
+          </div>
+          <p class="text-gray-400 max-w-md mb-6">
+            Kandang Kambing Bang Faiz menyediakan kambing berkualitas untuk qurban, aqiqah, dan hewan ternak. Dipercaya sejak 2015.
+          </p>
+          <a href="https://wa.me/6289541994857" target="_blank" class="inline-flex items-center gap-2 text-white hover:text-green-400 transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            +62 895-4199-4857
+          </a>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold mb-6">Navigasi</h4>
+          <ul class="space-y-3">
+            <li><a href="#tentang" class="text-gray-400 hover:text-white transition-colors">Tentang Kami</a></li>
+            <li><a href="#produk" class="text-gray-400 hover:text-white transition-colors">Produk</a></li>
+            <li><a href="#galeri" class="text-gray-400 hover:text-white transition-colors">Galeri</a></li>
+            <li><a href="#testimoni" class="text-gray-400 hover:text-white transition-colors">Testimoni</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="text-white font-bold mb-6">Layanan</h4>
+          <ul class="space-y-3">
+            <li><span class="text-gray-400">Kambing Qurban</span></li>
+            <li><span class="text-gray-400">Kambing Aqiqah</span></li>
+            <li><span class="text-gray-400">Kambing Ternak</span></li>
+            <li><span class="text-gray-400">Konsultasi</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+        <p class="text-gray-500 text-sm">&copy; 2024 Kandang Kambing Bang Faiz. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Data
+    const products = [
+      {
+        id: 1,
+        name: "Kambing Qurban Premium",
+        type: "Jantan Dewasa",
+        weight: "45-55 kg",
+        price: "Rp 4.000.000",
+        description: "Kambing jantan sehat, fisik kuat, cocok untuk qurban Idul Adha.",
+        gradient: ["#5A8F6B", "#3D6B4F"]
+      },
+      {
+        id: 2,
+        name: "Kambing Qurban Standar",
+        type: "Jantan",
+        weight: "35-45 kg",
+        price: "Rp 3.200.000",
+        description: "Kambing jantan berkualitas dengan harga terjangkau.",
+        gradient: ["#C9A962", "#A68B4B"]
+      },
+      {
+        id: 3,
+        name: "Paket Aqiqah",
+        type: "Jantan/Betina",
+        weight: "18-25 kg",
+        price: "Rp 2.000.000",
+        description: "Ukuran ideal untuk aqiqah, sehat dan siap potong.",
+        gradient: ["#C67B5C", "#A65D3D"]
+      },
+      {
+        id: 4,
+        name: "Kambing Indukan",
+        type: "Betina Dewasa",
+        weight: "40-50 kg",
+        price: "Rp 4.500.000",
+        description: "Indukan produktif siap dikawinkan untuk ternak.",
+        gradient: ["#5A8F6B", "#4A7C59"]
+      },
+      {
+        id: 5,
+        name: "Kambing Anakan",
+        type: "Mixed",
+        weight: "12-18 kg",
+        price: "Rp 1.500.000",
+        description: "Anakan sehat siap dibesarkan sebagai ternak.",
+        gradient: ["#8B7355", "#6B5535"]
+      },
+      {
+        id: 6,
+        name: "Kambing Pedaging",
+        type: "Campuran",
+        weight: "30-40 kg",
+        price: "Rp 2.800.000",
+        description: "Kambing sehat untuk konsumsi keluarga.",
+        gradient: ["#7A8F6B", "#5A7F5B"]
+      }
+    ];
+
+    const testimonials = [
+      {
+        id: 1,
+        name: "Pak Budi Santoso",
+        location: "Surabaya",
+        text: "Sudah 3 tahun beli kambing qurban di Bang Faiz. Kualitasnya selalu terjamin dan pelayanannya ramah banget. Highly recommended!",
+        rating: 5
+      },
+      {
+        id: 2,
+        name: "Bu Siti Aminah",
+        location: "Sidoarjo",
+        text: "Aqiqah anak kembar saya beli kambing disini. Proses cepat, kambingnya sehat semua. Terima kasih Bang Faiz!",
+        rating: 5
+      },
+      {
+        id: 3,
+        name: "Pak Ahmad Hidayat",
+        location: "Gresik",
+        text: "Beli indukan kambing untuk ternak. Sampai sekarang sudah berkembang biak dengan baik. Kualitas bibit terbaik!",
+        rating: 5
+      }
+    ];
+
+    const galleryItems = [
+      { id: 1, gradient: ["#5A8F6B", "#3D6B4F"], label: "Kandang Utama" },
+      { id: 2, gradient: ["#C9A962", "#A68B4B"], label: "Area Pakan" },
+      { id: 3, gradient: ["#C67B5C", "#A65D3D"], label: "Kambing Jantan" },
+      { id: 4, gradient: ["#5A8F6B", "#4A7C59"], label: "Kambing Betina" },
+      { id: 5, gradient: ["#8B7355", "#6B5535"], label: "Anakan" },
+      { id: 6, gradient: ["#7A8F6B", "#5A7F5B"], label: "Area Grazing" },
+      { id: 7, gradient: ["#C9A962", "#B8965B"], label: "Pakan Premium" },
+      { id: 8, gradient: ["#3D6B4F", "#2A4D3A"], label: "Fasilitas" }
+    ];
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      initNavigation();
+      initMobileMenu();
+      initScrollReveal();
+      initCounters();
+      initScrollProgress();
+      renderProducts();
+      renderTestimonials();
+      renderGallery();
+    });
+
+    // Navigation scroll effect
+    function initNavigation() {
+      const nav = document.querySelector('.nav-container');
+      if (!nav) return;
+      
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+    }
+
+    // Mobile Menu
+    function initMobileMenu() {
+      const menuBtn = document.getElementById('menuBtn');
+      const closeMenuBtn = document.getElementById('closeMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuOverlay = document.getElementById('menuOverlay');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (!menuBtn || !mobileMenu) return;
+
+      function openMenu() {
+        mobileMenu.classList.add('open');
+        if (menuOverlay) menuOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        mobileMenu.classList.remove('open');
+        if (menuOverlay) menuOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      menuBtn.addEventListener('click', openMenu);
+      if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+      if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
+      
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+    }
+
+    // Scroll Reveal
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // Counter Animation
+    function initCounters() {
+      const counters = document.querySelectorAll('[data-target]');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const target = parseInt(entry.target.dataset.target);
+            animateCounter(entry.target, target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      counters.forEach(counter => observer.observe(counter));
+    }
+
+    function animateCounter(element, target) {
+      let current = 0;
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target + '+';
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current) + '+';
+        }
+      }, 16);
+    }
+    
+    // Scroll Progress
+    function initScrollProgress() {
+      const progressBar = document.getElementById('scrollProgress');
+      if (!progressBar) return;
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrollPercent = scrollTop / scrollHeight;
+        progressBar.style.transform = `scaleX(${scrollPercent})`;
+      });
+    }
+
+    // Render Products
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      if (!grid) return;
+
+      grid.innerHTML = products.map((product, index) => `
+        <div class="product-card reveal ${index % 3 === 1 ? 'delay-100' : index % 3 === 2 ? 'delay-200' : ''}">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <div class="product-image w-full h-full img-placeholder" style="background: linear-gradient(135deg, ${product.gradient[0]} 0%, ${product.gradient[1]} 100%);">
+              <svg viewBox="0 0 200 150" class="w-full h-full p-8">
+                <g transform="translate(50, 20)">
+                  <ellipse cx="50" cy="60" rx="40" ry="30" fill="white" opacity="0.9"/>
+                  <ellipse cx="20" cy="35" rx="22" ry="20" fill="white" opacity="0.9"/>
+                  <circle cx="14" cy="32" r="3" fill="#1F1F1F"/>
+                  <circle cx="26" cy="32" r="3" fill="#1F1F1F"/>
+                  <path d="M8 18 Q-5 -5 18 8" stroke="#C9A962" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path d="M32 18 Q45 -5 22 8" stroke="#C9A962" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="product-overlay"></div>
+            <span class="product-badge">${product.type}</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">${product.name}</h3>
+            <p class="text-sm mb-4" style="color: var(--fg-muted);">${product.description}</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm" style="color: var(--fg-muted);">Berat: ${product.weight}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="price-tag">${product.price}</span>
+              <a href="https://wa.me/6289541994857?text=Saya%20tertarik%20dengan%20${encodeURIComponent(product.name)}" target="_blank" class="btn-whatsapp py-3 px-5 text-sm">
+                Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Re-observe new elements
+      initScrollReveal();
+    }
+
+    // Render Testimonials
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonialGrid');
+      if (!grid) return;
+
+      grid.innerHTML = testimonials.map((item, index) => `
+        <div class="testimonial-card reveal ${index === 1 ? 'delay-100' : index === 2 ? 'delay-200' : ''}">
+          <div class="relative z-10">
+            <div class="flex gap-1 mb-4">
+              ${Array(item.rating).fill().map(() => `
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent-gold)">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              `).join('')}
+            </div>
+            <p class="text-lg mb-6 italic" style="color: var(--fg-secondary);">"${item.text}"</p>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold" style="background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-light) 100%);">
+                ${item.name.split(' ')[1] ? item.name.split(' ')[1].charAt(0) : item.name.charAt(0)}
+              </div>
+              <div>
+                <p class="font-semibold">${item.name}</p>
+                <p class="text-sm" style="color: var(--fg-muted);">${item.location}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      initScrollReveal();
+    }
+
+    // Render Gallery
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      if (!grid) return;
+
+      grid.innerHTML = galleryItems.map((item, index) => `
+        <div class="gallery-item reveal ${index % 4 === 1 ? 'delay-100' : index % 4 === 2 ? 'delay-200' : index % 4 === 3 ? 'delay-300' : ''}" style="aspect-ratio: 1;">
+          <div class="gallery-placeholder w-full h-full img-placeholder relative" style="background: linear-gradient(135deg, ${item.gradient[0]} 0%, ${item.gradient[1]} 100%);">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 z-10 opacity-0 hover:opacity-100 transition-opacity">
+              <p class="text-white text-sm font-medium">${item.label}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      initScrollReveal();
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+<html>
